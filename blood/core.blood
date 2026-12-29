@@ -1,0 +1,77 @@
+# core.blood — the idea engine of the Improv Business Forge.
+#
+# Blood is a small stack language. Every word changes the stack.
+# Read a program from top to bottom. Numbers flow like blood through veins.
+#
+#   HEART <name> <params>   open a function that returns one number
+#   REST                    close the function
+#   PULSE n                 push n
+#   DRAIN n                 push local n (a parameter)
+#   VEIN n                  take one number and keep it in local n
+#   BOIL                    add the top two numbers
+#   FREEZE                  subtract the top number from the one below it
+#   CLOT                    multiply the top two numbers
+#   CUT                     divide the first number by the second, keep the rest
+#   BOUND lo hi             keep the top number between lo and hi
+#   GRAFT                   copy the top number
+#   SPILL                   drop the top number
+#
+# Build: node build/bloodc.mjs   (Blood -> WebAssembly)
+
+# seedFor: join four numbers into one starting number.
+HEART seed 4
+  DRAIN 0
+  PULSE 73856093
+  CLOT
+  DRAIN 1
+  PULSE 19349663
+  CLOT
+  BOIL
+  DRAIN 2
+  PULSE 83492791
+  CLOT
+  BOIL
+  DRAIN 3
+  PULSE 2654435761
+  CLOT
+  BOIL
+  PULSE 2147483647
+  CUT
+REST
+
+# pick: mix a seed with a salt, then fold it into 0 .. len-1.
+HEART pick 3
+  DRAIN 0
+  DRAIN 1
+  PULSE 1103515245
+  CLOT
+  BOIL
+  PULSE 12345
+  BOIL
+  PULSE 2147483647
+  CUT
+  DRAIN 2
+  CUT
+REST
+
+# score: turn four levels (0-3) into a fit score out of 100.
+HEART score 4
+  PULSE 30
+  DRAIN 0
+  PULSE 12
+  CLOT
+  BOIL
+  DRAIN 1
+  PULSE 8
+  CLOT
+  BOIL
+  DRAIN 2
+  PULSE 6
+  CLOT
+  BOIL
+  DRAIN 3
+  PULSE 4
+  CLOT
+  BOIL
+  BOUND 12 97
+REST
