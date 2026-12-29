@@ -1,77 +1,33 @@
-# core.blood — the idea engine of the Improv Business Forge.
-#
-# Blood is a small stack language. Every word changes the stack.
-# Read a program from top to bottom. Numbers flow like blood through veins.
-#
-#   HEART <name> <params>   open a function that returns one number
-#   REST                    close the function
-#   PULSE n                 push n
-#   DRAIN n                 push local n (a parameter)
-#   VEIN n                  take one number and keep it in local n
-#   BOIL                    add the top two numbers
-#   FREEZE                  subtract the top number from the one below it
-#   CLOT                    multiply the top two numbers
-#   CUT                     divide the first number by the second, keep the rest
-#   BOUND lo hi             keep the top number between lo and hi
-#   GRAFT                   copy the top number
-#   SPILL                   drop the top number
-#
-# Build: node build/bloodc.mjs   (Blood -> WebAssembly)
+/// core.blood — the idea engine of the Improv Business Forge.
+///
+/// This is Blood (https://github.com/anomalyco/blood), compiled to WebAssembly:
+///   blood build core.root -o core.wasm --cdylib --target wasm32-unknown-unknown
+///
+/// The build needs `clang` with the wasm32 target and `wasm-ld`.
+/// The four numbers below wrap on purpose, so a pick is always in range.
+namespace core;
 
-# seedFor: join four numbers into one starting number.
-HEART seed 4
-  DRAIN 0
-  PULSE 73856093
-  CLOT
-  DRAIN 1
-  PULSE 19349663
-  CLOT
-  BOIL
-  DRAIN 2
-  PULSE 83492791
-  CLOT
-  BOIL
-  DRAIN 3
-  PULSE 2654435761
-  CLOT
-  BOIL
-  PULSE 2147483647
-  CUT
-REST
+/// Keeps the module alive when it is loaded as a cdylib.
+pub fn root() -> u32 { 0 }
 
-# pick: mix a seed with a salt, then fold it into 0 .. len-1.
-HEART pick 3
-  DRAIN 0
-  DRAIN 1
-  PULSE 1103515245
-  CLOT
-  BOIL
-  PULSE 12345
-  BOIL
-  PULSE 2147483647
-  CUT
-  DRAIN 2
-  CUT
-REST
+/// Join four slider levels (0-3) into one starting number.
+@export("seed")
+@overflow(wrap)
+pub fn seed(skill: u32, budget: u32, risk: u32, team: u32) -> u32 {
+    let h = skill * 73856093 + budget * 19349663 + risk * 83492791 + team * 2654435761
+    h % 2147483647
+}
 
-# score: turn four levels (0-3) into a fit score out of 100.
-HEART score 4
-  PULSE 30
-  DRAIN 0
-  PULSE 12
-  CLOT
-  BOIL
-  DRAIN 1
-  PULSE 8
-  CLOT
-  BOIL
-  DRAIN 2
-  PULSE 6
-  CLOT
-  BOIL
-  DRAIN 3
-  PULSE 4
-  CLOT
-  BOIL
-  BOUND 12 97
-REST
+/// Mix a seed with a salt, then fold it into `0 .. len-1`.
+@export("pick")
+@overflow(wrap)
+pub fn pick(seed: u32, salt: u32, len: u32) -> u32 {
+    (seed + salt * 1103515245 + 12345) % 2147483647 % len
+}
+
+/// Turn four levels (0-3) into a fit score between 12 and 97.
+@export("score")
+pub fn score(skill: u32, budget: u32, risk: u32, team: u32) -> u32 {
+    let raw = 30 + skill * 12 + budget * 8 + risk * 6 + team * 4
+    if raw < 12 { 12 } else if raw > 97 { 97 } else { raw }
+}

@@ -1,0 +1,7 @@
+Package {
+    name: "improv-business-forge"
+    src: "blood"
+    entry: "core.root"
+    caps: []
+    ffi: Ffi { symbols: ["seed", "pick", "score"] }
+}

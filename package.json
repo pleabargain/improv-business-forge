@@ -2,11 +2,8 @@
   "name": "improv-business-forge",
   "version": "1.0.0",
   "private": true,
-  "description": "WebAssembly app written in Blood: a designer for business ideas that sell improv to companies.",
+  "description": "WebAssembly app whose engine is written in Blood: a designer for business ideas that sell improv to companies.",
   "scripts": {
-    "build": "node build/bloodc.mjs"
-  },
-  "dependencies": {
-    "wabt": "^1.0.36"
+    "build": "blood build core.root -o core.wasm --cdylib --target wasm32-unknown-unknown"
   }
 }
