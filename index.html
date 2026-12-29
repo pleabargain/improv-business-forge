@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Improv Business Forge</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <p class="kicker">WebAssembly · engine written in Blood</p>
+  <h1>The Improv Business Forge</h1>
+  <p class="lede">Set your situation. Get one business idea that sells improv skills to companies. Each idea pairs an improv principle with a market, a format and a price model.</p>
+</header>
+
+<main>
+  <section class="panel" aria-labelledby="situation">
+    <h2 id="situation">Your situation</h2>
+    <div class="sliders">
+      <label class="slider">
+        <span class="slider-name">Improv skill <b id="out-skill">Solid</b></span>
+        <input id="skill" type="range" min="0" max="3" step="1" value="2">
+        <span class="stops"><i>New</i><i>Learning</i><i>Solid</i><i>Veteran</i></span>
+      </label>
+      <label class="slider">
+        <span class="slider-name">Budget to start <b id="out-budget">Small</b></span>
+        <input id="budget" type="range" min="0" max="3" step="1" value="1">
+        <span class="stops"><i>None</i><i>Small</i><i>Medium</i><i>Large</i></span>
+      </label>
+      <label class="slider">
+        <span class="slider-name">Risk you accept <b id="out-risk">Measured</b></span>
+        <input id="risk" type="range" min="0" max="3" step="1" value="1">
+        <span class="stops"><i>Safe</i><i>Measured</i><i>Bold</i><i>Wild</i></span>
+      </label>
+      <label class="slider">
+        <span class="slider-name">Team size <b id="out-team">Duo</b></span>
+        <input id="team" type="range" min="0" max="3" step="1" value="1">
+        <span class="stops"><i>Solo</i><i>Duo</i><i>Small</i><i>Large</i></span>
+      </label>
+    </div>
+    <div class="actions">
+      <button id="forge" class="primary" type="button">Forge an idea</button>
+      <button id="keep" class="ghost" type="button">Keep this idea</button>
+    </div>
+    <p class="hint">Click any tag on the idea card to roll just that part again.</p>
+  </section>
+
+  <section id="idea" class="panel idea" aria-live="polite">
+    <p class="empty">Your idea will appear here.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="shortlist-head">
+    <h2 id="shortlist-head">Your shortlist <span id="count" class="count">0</span></h2>
+    <ul id="shortlist" class="shortlist"></ul>
+    <p id="shortlist-empty" class="empty">Kept ideas stay here while this page is open. They are not saved.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Engine: Blood → WebAssembly. Words: <code>PULSE</code> <code>DRAIN</code> <code>BOIL</code> <code>CLOT</code> <code>CUT</code> <code>BOUND</code>. Source in <code>blood/core.blood</code>.</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
