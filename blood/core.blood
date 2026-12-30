@@ -1,6 +1,6 @@
 /// core.blood — the idea engine of the Improv Business Forge.
 ///
-/// This is Blood (https://github.com/anomalyco/blood), compiled to WebAssembly:
+/// This is Blood 0.0.27 (https://github.com/anomalyco/blood), compiled to WebAssembly:
 ///   blood build core.root -o core.wasm --cdylib --target wasm32-unknown-unknown
 ///
 /// The build needs `clang` with the wasm32 target and `wasm-ld`.
