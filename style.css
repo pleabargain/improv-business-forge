@@ -124,6 +124,7 @@ button.ghost:disabled { opacity: 0.45; cursor: not-allowed; }
 
 .empty { color: #7e6b74; margin: 0; font-size: 0.9rem; }
 
+.idea { scroll-margin-top: 1rem; }
 .idea h3 {
   margin: 0 0 0.4rem;
   font-size: clamp(1.35rem, 3vw, 1.9rem);
@@ -156,8 +157,42 @@ button.ghost:disabled { opacity: 0.45; cursor: not-allowed; }
   color: var(--blood-soft);
   font-weight: 600;
 }
-.block p, .block ol { margin: 0; color: #d6c3c9; font-size: 0.92rem; }
-.block ol { padding-left: 1.1rem; display: grid; gap: 0.3rem; }
+.block p, .block ol, .block ul { margin: 0; color: #d6c3c9; font-size: 0.92rem; }
+.block ol, .block ul { padding-left: 1.1rem; display: grid; gap: 0.3rem; }
+
+.game {
+  border: 1px solid #5a2533;
+  border-radius: 14px;
+  padding: 1.1rem;
+  margin-bottom: 1.2rem;
+  background: linear-gradient(180deg, rgba(224, 34, 63, 0.12), transparent 60%), #1b1217;
+}
+.game-head { margin-bottom: 0.7rem; }
+.game-kicker {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--blood-soft);
+  margin-bottom: 0.2rem;
+}
+.game-head h4 {
+  margin: 0;
+  font-size: clamp(1.1rem, 2.4vw, 1.45rem);
+  line-height: 1.2;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+.scene {
+  margin: 0 0 1rem;
+  padding: 0.7rem 0.85rem;
+  border-left: 3px solid var(--blood);
+  background: #21151b;
+  border-radius: 0 10px 10px 0;
+  color: #f0d9df;
+  font-size: 0.95rem;
+}
+.scene b { color: var(--blood-soft); font-weight: 600; }
 
 .meter { margin-top: 1.2rem; }
 .meter-row { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); }
