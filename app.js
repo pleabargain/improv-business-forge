@@ -366,6 +366,100 @@ function render() {
   bar.append(fill);
   meter.append(bar);
   card.append(meter);
+
+  const share = el('div', 'share');
+  share.append(el('h4', null, 'Share this idea'));
+  const shareRow = el('div', 'share-row');
+  const text = ideaText(idea);
+
+  const copy = el('button', 'ghost', 'Copy text');
+  copy.type = 'button';
+  copy.addEventListener('click', async () => {
+    const ok = await copyText(text);
+    copy.textContent = ok ? 'Copied' : 'Copy failed';
+    if (ok) setTimeout(() => { copy.textContent = 'Copy text'; }, 1800);
+  });
+  shareRow.append(copy);
+
+  if (navigator.share) {
+    const native = el('button', 'ghost', 'Share to an app');
+    native.type = 'button';
+    native.addEventListener('click', () => {
+      navigator.share({ title: idea.title, text }).catch(() => {});
+    });
+    shareRow.append(native);
+  }
+
+  const mail = el('a', 'share-link', 'Email');
+  mail.href = `mailto:?subject=${encodeURIComponent(idea.title)}&body=${encodeURIComponent(text)}`;
+  shareRow.append(mail);
+
+  const wa = el('a', 'share-link', 'WhatsApp');
+  wa.href = `https://wa.me/?text=${encodeURIComponent(text)}`;
+  wa.target = '_blank';
+  wa.rel = 'noopener';
+  shareRow.append(wa);
+
+  const x = el('a', 'share-link', 'X');
+  const short = `${idea.title} — ${idea.pitch}`.slice(0, 250);
+  x.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(short)}`;
+  x.target = '_blank';
+  x.rel = 'noopener';
+  shareRow.append(x);
+
+  share.append(shareRow);
+  card.append(share);
+}
+
+function ideaText(idea) {
+  const g = idea.game;
+  return [
+    idea.title,
+    '',
+    idea.pitch,
+    '',
+    `THE GAME: ${g.name}`,
+    `Scene to set: ${idea.market.scene}`,
+    `Cast and space: ${g.cast}. ${g.space}`,
+    `How they talk: ${g.dialog}`,
+    `How they move: ${g.action}`,
+    `What to watch for: ${g.watch.join(' ')}`,
+    '',
+    `WHY THIS GAME SURFACES THE PROBLEM: ${idea.principle.detail} ${idea.market.note}`,
+    '',
+    `THE OFFER: ${idea.format.shape} Pay model: ${idea.pricing.name.toLowerCase()}. ${idea.pricing.note}`,
+    '',
+    `DEBRIEF THE GAME: ${idea.debrief}`,
+    '',
+    'FIRST THREE MOVES:',
+    ...idea.steps.map((s, i) => `${i + 1}. ${s}`),
+    '',
+    `WARM-UP BEFORE THE GAME: ${idea.warmup}`,
+    '',
+    `Fit for your situation: ${idea.scoreWord} (${idea.score}/100)`,
+    '',
+    'Made with The Improv Business Forge: https://pleabargain.github.io/improv-business-forge/',
+  ].join('\n');
+}
+
+async function copyText(text) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch { /* fall back below */ }
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.append(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch { ok = false; }
+  ta.remove();
+  return ok;
 }
 
 function renderShortlist() {
@@ -423,9 +517,16 @@ function init() {
 
   $('keep').addEventListener('click', () => {
     if (!current) return;
-    if (shortlist.some((i) => i.title === current.title)) return;
+    const note = $('keep-note');
+    if (shortlist.some((i) => i.title === current.title)) {
+      note.textContent = 'This idea is already in your shortlist.';
+      $('shortlist-head').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
     shortlist = [...shortlist, current];
     renderShortlist();
+    note.textContent = `Kept "${current.title}". It is in your shortlist below while this page stays open.`;
+    $('shortlist-head').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
   current = buildIdea();
